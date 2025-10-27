@@ -1,77 +1,87 @@
 # 🧩 Desafío Técnico – Besimplit
 
-## ⚙️ Instrucciones para correr el proyecto (setup)
+Este proyecto consiste en una aplicación web desarrollada con **Django**, enfocada en la **gestión de tareas (CRUD)** utilizando **HTMX** para lograr una experiencia dinámica sin recargar la página. Se buscó cumplir de forma ordenada y funcional los requerimientos técnicos del desafío.
 
-1. Clonar el repositorio:
-```bash
-git clone https://github.com/franarredondom/Desafio-Besimplit.git
-cd Desafio-Besimplit
-Crear entorno virtual e instalar dependencias:
+## 🚀 Instalación y Configuración
 
-bash
-Copiar código
-python -m venv venv
-source venv/Scripts/activate   # En Windows PowerShell: venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Ejecutar migraciones y cargar datos de prueba:
+Sigue estos pasos para instalar y ejecutar el proyecto en tu entorno local.
 
-bash
-Copiar código
-python manage.py migrate
-python manage.py seed_tasks
-Iniciar el servidor:
+### 📌 Prerrequisitos
+Asegúrate de tener instalados los siguientes programas:
+- [Python 3.10+](https://www.python.org/downloads/)
+- [Git](https://git-scm.com/)
+- [Pip](https://pip.pypa.io/en/stable/)
 
-bash
-Copiar código
-python manage.py runserver
-App principal: http://127.0.0.1:8000/
-API: http://127.0.0.1:8000/api/tasks/
+### 🔧 Instalación
 
-🧠 Decisiones técnicas
-Opté por una versión funcional, simple y ordenada, centrada en cumplir los requerimientos técnicos del desafío:
+1. **Clona el repositorio**
+   ~~~bash
+   git clone https://github.com/franarredondom/Desafio-Besimplit.git
+   cd Desafio-Besimplit
+   ~~~
 
-Django con su ORM y SQLite para la persistencia.
+2. **Crea un entorno virtual e instala dependencias**
+   ~~~bash
+   python -m venv venv
+   source venv/Scripts/activate   # En Windows PowerShell: venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ~~~
 
-HTMX para manejar el CRUD sin recargar la página.
+3. **Ejecuta las migraciones y carga datos de ejemplo**
+   ~~~bash
+   python manage.py migrate
+   python.manage.py seed_tasks
+   ~~~
 
-Tailwind CSS vía CDN para mantener un diseño limpio y rápido de implementar.
+4. **Inicia el servidor**
+   ~~~bash
+   python manage.py runserver
+   ~~~
 
-Un único modelo Task con los campos solicitados.
+La aplicación quedará disponible en:
+- 📍 App → http://127.0.0.1:8000/
+- 📍 API → http://127.0.0.1:8000/api/tasks/
 
-Un comando seed_tasks para generar tareas de ejemplo.
+## 📂 Estructura del Proyecto
+~~~text
+📂 Desafio-Besimplit
+ ┣ 📂 core              # Configuración principal del proyecto Django
+ ┣ 📂 tasks             # App con modelos, vistas y templates del CRUD
+ ┣ 📂 templates         # HTML con HTMX
+ ┣ manage.py            # Comandos de Django
+ ┣ requirements.txt     # Dependencias
+ ┗ README.md            # Documentación
+~~~
 
-Me enfoqué en la estructura técnica y la funcionalidad antes que en el diseño visual avanzado.
+## 🧠 Decisiones Técnicas
+- **Django + SQLite** para backend y persistencia.
+- **HTMX** para CRUD sin recarga.
+- **Tailwind CSS (CDN)** para un diseño simple y rápido.
+- Modelo único **Task** con los campos requeridos.
+- Comando **seed_tasks** para poblar datos de ejemplo.
+> Enfoque: priorizar funcionalidad y claridad del código sobre el look & feel avanzado.
 
-⚖️ Trade-offs
-No incluí autenticación ni manejo de usuarios, ya que no era parte del alcance.
+## ⚖️ Trade-offs
+- Sin autenticación/usuarios (fuera de alcance).
+- Interfaz básica pero clara.
+- Tailwind por **CDN** para agilizar el setup.
+- Tests centrados en lo esencial (modelo y API).
 
-La interfaz es sencilla, priorizando claridad y usabilidad.
+## 💡 Mejoras Futuras
+- UI más elaborada.
+- Paginación, filtros y búsqueda con HTMX.
+- Más cobertura de tests y validaciones.
+- Autenticación básica.
+- Despliegue con **Docker**.
 
-Tailwind se cargó desde CDN para simplificar la configuración.
-
-Los tests cubren lo básico (modelo y API), sin extenderse a vistas.
-
-💡 Qué mejoraría con más tiempo
-Con más tiempo habría:
-
-Incorporado un diseño más elaborado y moderno.
-
-Agregado paginación, filtros y búsqueda con HTMX.
-
-Mejorado la cobertura de tests.
-
-Implementado autenticación básica por usuario.
-
-Desplegado el proyecto con Docker.
-
-🧪 Tests
-Se ejecutan con:
-
-bash
-Copiar código
+## 🧪 Tests
+Para ejecutar pruebas:
+~~~bash
 python manage.py test
-Todos los tests básicos pasan correctamente ✅
+~~~
+✅ Todos los tests básicos pasan correctamente.
 
-Francisca Arredondo Muñoz
-📧 fran.arredondom@gmail.com
-💻 GitHub
+## 👩‍💻 Autora
+**Francisca Arredondo Muñoz**  
+📧 fran.arredondom@gmail.com  
+💻 GitHub: https://github.com/franarredondom
