@@ -1,0 +1,68 @@
+
+{% extends "tasks/base.html" %}
+{% block title %}Dashboard - Tasks{% endblock %}
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-6 border-b pb-2 border-gray-200 text-center">
+   Dashboard Analítico
+</h1>
+
+
+<div class="grid md:grid-cols-3 gap-4 mb-8">
+  <div class="bg-white shadow rounded-xl p-4 text-center">
+    <p class="text-gray-500">Total tareas</p>
+    <p class="text-3xl font-bold text-blue-600">{{ total }}</p>
+  </div>
+  <div class="bg-white shadow rounded-xl p-4 text-center">
+    <p class="text-gray-500">Completadas</p>
+    <p class="text-3xl font-bold text-green-500">{{ completadas }}</p>
+  </div>
+  <div class="bg-white shadow rounded-xl p-4 text-center">
+    <p class="text-gray-500">Pendientes</p>
+    <p class="text-3xl font-bold text-amber-500">{{ pendientes }}</p>
+  </div>
+</div>
+
+<!-- Porcentaje -->
+<div class="bg-white rounded-xl shadow p-6 mb-8 text-center">
+  <p class="text-lg font-semibold mb-2">Progreso total</p>
+  <p class="text-2xl font-bold text-blue-600 mb-4">{{ porcentaje }}%</p>
+
+  <!-- Gráfico  -->
+  <canvas id="graficoTareas" width="250" height="250" class="mx-auto"></canvas>
+</div>
+
+<a href="/" class="block text-center text-blue-600 hover:text-blue-800 transition">
+   Volver a tareas
+</a>
+
+
+<!-- CDN Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('graficoTareas');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Completadas', 'Pendientes'],
+      datasets: [{
+        label: 'Estado de Tareas',
+      data: [{{ completadas|safe }}, {{ pendientes|safe }}],
+      backgroundColor: ['#10b981', '#f59e0b'],
+      borderWidth: 1
+    }]
+  },
+  options: {
+    animation: {
+      animateRotate: true,
+      animateScale: true,
+      duration: 1200
+    },
+    plugins: {
+      legend: { position: 'bottom' }
+    }
+  }
+});
+</script>
+
+{% endblock %}

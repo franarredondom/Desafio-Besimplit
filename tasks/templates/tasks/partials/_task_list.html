@@ -1,0 +1,9 @@
+<ul class="divide-y divide-slate-100">
+  {% for task in tasks %}
+    {% include "tasks/partials/_task_row.html" with task=task %}
+  {% empty %}
+    <li class="px-4 py-6 text-center text-slate-500 text-sm">
+      No hay tareas aún. Crea la primera arriba.
+    </li>
+  {% endfor %}
+</ul>

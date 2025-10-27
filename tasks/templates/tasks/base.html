@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Besimplit · Operaciones{% endblock %}</title>
+
+  <!-- Tailwind + HTMX -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+
+  <!-- Configuración Tailwind (colores base suaves) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#2563EB',       // azul principal
+            success: '#10B981',     // verde éxito
+            warn: '#F59E0B',        // ámbar
+            accent: '#1E40AF',      // azul oscuro
+            background: '#DBEAFE',  // fondo azul suave
+            card: '#FFFFFF',        // fondo de las tarjetas
+            text: {
+              primary: '#1E293B',   // gris azulado oscuro
+              secondary: '#475569', // gris medio
+            },
+          },
+          boxShadow: {
+            subtle: '0 4px 12px rgba(15, 23, 42, 0.05)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc; 
+      color: #1E293B;
+    }
+    .htmx-added {
+      animation: fadeIn 0.3s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid #E2E8F0;
+      border-top-color: #2563EB;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+
+<body class="antialiased font-sans text-slate-800">
+
+  <!-- Header -->
+  <header class="border-b border-slate-200 bg-white/80 backdrop-blur shadow-sm">
+    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+      <h1 class="font-semibold text-text-primary">
+        Besimplit · <span class="text-text-secondary">Operaciones</span>
+      </h1>
+      <nav class="text-sm">
+        <a href="/" class="text-text-secondary hover:text-accent mr-4 transition">Tareas</a>
+        <a href="/dashboard/" class="text-accent hover:text-blue-700 font-medium transition">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido -->
+  <main class="max-w-5xl mx-auto px-6 py-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- CSRF para HTMX -->
+  <script>
+    function getCookie(name){
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+    document.body.addEventListener('htmx:configRequest', (e)=>{
+      const csrf = getCookie('csrftoken');
+      if (csrf) e.detail.headers['X-CSRFToken'] = csrf;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<li id="task-{{ task.id }}" class="px-4 py-3 flex items-start gap-3">
+  <!-- toggle -->
+  <input type="checkbox"
+         hx-post="{% url 'task_toggle' task.id %}"
+         hx-target="#task-{{ task.id }}"
+         hx-swap="outerHTML"
+         class="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+         {% if task.completed %}checked{% endif %} />
+
+  <!-- contenido -->
+  <div class="flex-1 min-w-0">
+    <div class="flex items-center gap-2">
+      <h3 class="font-medium text-slate-900 {% if task.completed %}line-through text-slate-400{% endif %}">
+        {{ task.title }}
+      </h3>
+      {% if task.completed %}
+        <span class="text-[11px] px-1.5 py-0.5 rounded bg-green-50 text-green-700 border border-green-200">
+          Completada
+        </span>
+      {% endif %}
+    </div>
+    {% if task.description %}
+      <p class="text-sm text-slate-500 truncate">
+        {{ task.description }}
+      </p>
+    {% endif %}
+  </div>
+
+  <!-- acciones -->
+  <div class="shrink-0 flex items-center gap-2">
+    <button
+      hx-get="{% url 'task_edit' task.id %}"
+      hx-target="#task-{{ task.id }}"
+      hx-swap="outerHTML"
+      class="text-slate-700 hover:text-slate-900 text-sm px-2 py-1 rounded border border-slate-200 hover:bg-slate-50">
+      Editar
+    </button>
+    <button
+      hx-post="{% url 'task_delete' task.id %}"
+      hx-target="#task-{{ task.id }}"
+      hx-swap="outerHTML"
+      hx-confirm="¿Eliminar esta tarea?"
+      class="text-red-600 hover:text-red-700 text-sm px-2 py-1 rounded border border-red-200 hover:bg-red-50">
+      Eliminar
+    </button>
+  </div>
+</li>
